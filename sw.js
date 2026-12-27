@@ -1,5 +1,5 @@
 // Keeps the page on the phone, so it opens with no internet. It never sees your files.
-const V = "12d06696af72", FILES = ["./", "manifest.webmanifest", "icon.png"];
-self.addEventListener("install", e => e.waitUntil(caches.open(V).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
+const V = "ff6ff3ac3401", FILES = ["./", "manifest.webmanifest", "icon.png"];
+self.addEventListener("install", e => e.waitUntil(caches.open(V).then(c => c.addAll(FILES.map(f => new Request(f, { cache: "reload" })))).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => { if (e.request.method === "GET") e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(r => r || fetch(e.request))); });

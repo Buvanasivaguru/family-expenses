@@ -34,8 +34,10 @@ button.file{background:none;font:600 16px inherit;font-family:inherit;margin:0}.
 @media(prefers-color-scheme:dark){.col i{background:#1757ac}.col.on i,.hb i{background:#338ced}}
 #busy{position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;padding:24px}#busy .card{max-width:340px;text-align:center}
 .spin{width:36px;height:36px;margin:4px auto 14px;border:4px solid var(--line);border-top-color:var(--blue);border-radius:50%;animation:s 1s linear infinite}@keyframes s{to{transform:rotate(1turn)}}
+.mem{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:8px;color:var(--mute)}.mem input[type=checkbox]{width:20px;height:20px;margin:0;flex:none}.mem input[type=text]{padding:6px;font-size:14px;min-width:0;flex:1;width:auto;height:auto}.mem.bad input[type=text]{border-color:var(--warn)}
 </style></head><body><main>
 <section id="pick"><h1>Family expenses</h1><p class="mute">Works offline. Your files stay on this phone.</p>
+<div class="card" id="fresh" hidden><p>A newer version of this page is ready.</p><button class="big" id="reload">Reload</button></div>
 <p class="note ok" id="said" role="status" hidden></p>
 <div id="app" hidden><div class="card" id="first"><h2>Your tracker file</h2><p class="mute">One Excel file on your phone. Everything is saved into it.</p><button class="big" id="create">Create my tracker</button><button class="file" id="choose" style="width:100%;margin-top:10px">Use one I already have</button></div>
 <div class="card" id="lock" hidden><h2 id="locktrk"></h2><p class="mute">Chrome asks once each time before a page may save into your file.</p><button class="big" id="unlock">Open my tracker</button></div>
@@ -47,14 +49,14 @@ button.file{background:none;font:600 16px inherit;font-family:inherit;margin:0}.
 <div id="menu" hidden><div class="card"><h2>Import a statement</h2><p class="mute">PDF, Excel, CSV or a picture, weekly or monthly. You can choose several.</p><label class="file">Choose statement<input type="file" id="stm" multiple></label><div class="name" id="stmname"></div><button class="big" id="go" style="margin-top:12px" disabled>Read statement</button></div>
 <div class="two"><button class="file" id="goadd">Add an expense</button><button class="file" id="gochart">See charts</button></div>
 <div class="card"><h2>Combine with the other phone</h2><p class="mute">Choose the other person's copy of the tracker. Only entries you don't have are added.</p><label class="file">Choose their copy<input type="file" id="other"></label></div></div></section>
-<section id="add1" hidden><h1>Add an expense</h1><form id="addform" class="card" novalidate><label class="f" for="xamt" style="margin-top:0">Amount (₹)</label><input type="text" inputmode="decimal" id="xamt" autocomplete="off"><label class="f" for="xdesc">What was it?</label><input type="text" id="xdesc" placeholder="Vegetables" autocomplete="off"><label class="f" for="xdate">Date</label><input type="date" id="xdate"><label class="f" for="xmode">Paid by</label><select id="xmode"></select><label class="f" for="xcat">Category</label><select id="xcat"></select><label class="f" for="xwho">Who</label><select id="xwho"></select><div class="err" id="err3" role="alert" hidden></div><p class="note ok" id="xok" role="status" hidden></p><button class="big" style="margin-top:16px">Add</button></form><button class="plain home">Back</button></section>
+<section id="add1" hidden><h1>Add an expense</h1><form id="addform" class="card" novalidate><label class="f" for="xamt" style="margin-top:0">Amount (₹)</label><input type="text" inputmode="decimal" id="xamt" autocomplete="off"><label class="f" for="xdesc">What was it?</label><input type="text" id="xdesc" placeholder="Vegetables" autocomplete="off"><label class="f" for="xdate">Date</label><input type="date" id="xdate"><label class="f" for="xmode">Paid by</label><select id="xmode"></select><label class="f" for="xcat">Category</label><select id="xcat"></select><label class="mem" id="xmem" hidden><input type="checkbox" id="xon" checked><span>Remember “<b id="xname"></b>” for next time</span></label><label class="f" for="xwho">Who</label><select id="xwho"></select><div class="err" id="err3" role="alert" hidden></div><p class="note ok" id="xok" role="status" hidden></p><button class="big" style="margin-top:16px">Add</button></form><button class="plain home">Back</button></section>
 <section id="chart" hidden><div class="nav"><button class="plain" id="prev" aria-label="Month before">◀</button><h1 id="ctitle"></h1><button class="plain" id="nxt" aria-label="Month after">▶</button></div><div class="card"><div id="cnow"></div><p class="mute" id="csub"></p><div id="cmonths"></div><p class="mute" style="margin:8px 0 0">Tap a month to see it.</p></div><div class="card"><h2>Where it went this month</h2><div id="ccat"></div></div><div class="card"><h2>Where it went this year</h2><div id="cyear"></div></div><button class="plain home">Back</button></section>
 <section id="check" hidden><h1>Check before adding</h1><h2 id="fname"></h2>
 <div class="card" id="acccard"><label class="f" for="acc" style="margin-top:0">Which bank or card is this?</label><input type="text" id="acc" list="accs" placeholder="HDFC savings" autocomplete="off"><datalist id="accs"></datalist><div id="accchips"></div>
 <label class="f" for="who">Whose is it?</label><select id="who"></select><label class="f" for="mode">Paid by</label><select id="mode"></select></div>
 <div class="err" id="err2" role="alert" hidden></div><div id="bal"></div><p class="mute" id="tot"></p>
 <details id="skip" class="err" hidden><summary id="skipn"></summary><pre id="skipl"></pre></details>
-<p class="mute">Untick anything you don't want. Tap an amount if money in and money out are the wrong way round.</p><div id="rows"></div>
+<p class="mute">Untick anything you don't want. Tap an amount if money in and money out are the wrong way round. When you choose a category, the page remembers that name for next time.</p><div id="rows"></div>
 <button class="plain" id="back">Cancel</button>
 <div class="bar"><div><div class="mute" id="sum"></div><button class="big" id="add"></button></div></div></section>
 </main><div id="busy" role="status" hidden><div class="card"><div class="spin"></div><p id="busymsg"></p></div></div><dialog id="pw"><form method="dialog"><h2>Statement password</h2><p class="mute" id="pwmsg"></p><input type="password" id="pwin" autocomplete="off" aria-label="Password"><div class="two"><button class="plain" value="no" formnovalidate>Cancel</button><button class="big" value="ok">Open</button></div></form></dialog>
@@ -664,6 +666,29 @@ function openTracker(bytes) {
   return t;
 }
 const guess = (t, desc) => { const s = desc.toLowerCase(); let c = ""; for (const [k, v] of t.rules) if (s.includes(k)) c = v; return c; };   // last match wins, as in the sheet
+/* The part of a bank line that names the shop or person, e.g. "karigalan" in UPI/DR/6335/KARIGALAN/YESB/x@ybl/Payment */
+const FILLER = /^(upi|dr|cr|to|by|from|for|the|transfer|trf|tfr|neft|imps|rtgs|pos|ach|nach|ecs|si|atw|nwd|p2a|p2m|p2p|mb|ib|inb|net|bank|banking|payment|paid|pay|sent|received|using|via|ref|no|txn|debit|credit|card|purchase|collect|mandate|upiintent|na|null|paytm|gpay|phonepe|bharatpe|razorpay|india|ltd|pvt|limited|private|mr|mrs|ms|m\/s)$/i;
+const BANKS = /^(yesb|yes|hdfc|sbin|sbi|icic|icici|utib|axis|kkbk|kotak|idib|ioba|cnrb|canara|barb|punb|ubin|idfb|indb|fdrl|airp|jiop|ppiw|kvbl|cub|ciub|tmbl|sibl|mahb|bkid|cbin|ucba|rblb|dbss|aubl|ybl|ibl|axl|oksbi|okaxis|okhdfcbank|okicici|ptsbi|ptyes|ptys|apl|upi\d*)$/i;
+function vendor(desc) {
+  for (const part of clean(desc).toLowerCase().split(/[\/\-*:|,;@#_()]+/)) {
+    const words = part.trim().split(" ").filter(Boolean); let a = 0, b = words.length;
+    const junk = w => FILLER.test(w) || BANKS.test(w) || !/[^\d\W]{2}/.test(w) || (w.match(/\d/g) || []).length > 2;
+    while (a < b && junk(words[a])) a++; while (b > a && junk(words[b - 1])) b--;
+    const v = words.slice(a, Math.min(b, a + 3)).join(" ").replace(/[?*~]/g, "").trim(); if (v.replace(/[^a-z\u0080-\uffff]/g, "").length >= 3) return v;
+  }
+  return "";
+}
+/* Save "this name means this category" on the Settings sheet, where Excel uses it too. Returns how many were saved. */
+function learn(t, rules) {
+  let n = 0;
+  for (const [k0, c] of rules) {
+    const k = clean(k0).toLowerCase().replace(/[?*~]/g, ""); if (k.length < 3 || !t.cats.includes(c)) continue;
+    let at = -1, last = -1; for (let i = 0; i < NRULE; i++) { const v = clean(t.S.get(S0 + i, 5)).toLowerCase(); if (v) last = i; if (v === k) at = i; }
+    if (at < 0) { if (last + 1 >= NRULE) continue; at = last + 1; t.S.set(S0 + at, 5, k); }   // lower rows win, so what you teach beats the starter list
+    t.S.set(S0 + at, 6, c); n++; const r = t.rules.find(r => clean(r[0]) === k); if (r) r[1] = c; else t.rules.push([k, c]);
+  }
+  return n;
+}
 const finalCat = (t, r) => (r.cat && t.group[r.cat] ? r.cat : guess(t, r.desc)) || "Uncategorised";
 const spent = (t, r) => { const c = finalCat(t, r); return c === "Uncategorised" ? (r.out ? r.out - r.inn : 0) : t.group[c] === "Expense" ? r.out - r.inn : 0; };
 const modeOf = s => /\bupi\b/i.test(s) ? "UPI" : /\bpos\b/i.test(s) ? "Debit card" : /\b(ach|nach|si|ecs)\b/i.test(s) ? "Auto-debit" : "Net banking";
@@ -799,11 +824,11 @@ const choose = async f => {
   }
 };
 async function writeApp(bytes) { const s = b64(bytes), e = await store.write(s); if (e) throw new Friendly(e); raw = s; tracker = openTracker(bytes); }
-async function commit(list, acc, who, mode) {
-  if (!store) { const n = addRows(tracker, list, acc, who, mode); added += n; return n; }
+async function commit(list, acc, who, mode, rules = []) {
+  if (!store) { const n = addRows(tracker, list, acc, who, mode); if (n) learn(tracker, rules); added += n; return n; }
   let now; try { now = await store.read(); } catch (e) { throw new Friendly("Your tracker could not be opened, so nothing was saved: " + e.message); }
   tracker = openTracker(unb64(now));                                    // always start from what is in the file right now
-  try { const n = addRows(tracker, list, acc, who, mode); if (n) { await writeApp(saveTracker(tracker)); said = `✓ ${n} ${n === 1 ? "entry" : "entries"} saved in ${trkFile}.`; } return n; } catch (x) { tracker = openTracker(unb64(now)); throw x; }
+  try { const n = addRows(tracker, list, acc, who, mode); if (n) { const k = learn(tracker, rules); await writeApp(saveTracker(tracker)); said = `✓ ${n} ${n === 1 ? "entry" : "entries"} saved in ${trkFile}.` + (k && !cur?.merge ? ` ${k} ${k === 1 ? "name" : "names"} remembered for next time.` : ""); } return n; } catch (x) { tracker = openTracker(unb64(now)); throw x; }
 }
 let said = "";
 async function refresh() { if (store && !locked && trkFile) { let s = ""; try { s = await store.read(); } catch { /* loadApp explains */ } if (s !== raw || store.name() !== trkFile) await loadApp(); } }
@@ -835,9 +860,10 @@ for (const id of ["who", "xwho"]) $(id).addEventListener("change", () => { try {
 $("other").onchange = async e => {
   const f = e.target.files[0]; if (!f) return; $("err1").hidden = true; busy("Comparing the two copies…"); await new Promise(r => setTimeout(r, 30));
   try {
-    const list = missing(tracker, openTracker(new Uint8Array(await f.arrayBuffer()))); busy("");
+    const theirs = openTracker(new Uint8Array(await f.arrayBuffer())), list = missing(tracker, theirs); busy("");
+    const mine = new Set(tracker.rules.map(r => clean(r[0]))), rules = theirs.rules.filter(r => !mine.has(clean(r[0])));
     if (!list.length) { said = "✓ Your tracker already has everything in that copy."; home(); }
-    else { cur = { merge: true, list, skipped: [], balance: { state: "none" } }; $("fname").textContent = `From ${f.name}`; $("err2").hidden = true; review(); show("check"); }
+    else { cur = { merge: true, rules, list, skipped: [], balance: { state: "none" } }; $("fname").textContent = `From ${f.name}`; $("err2").hidden = true; review(); show("check"); }
   } catch (x) { busy(""); home(); fail(x, "err1"); }
   e.target.value = "";
 };
@@ -852,6 +878,10 @@ async function next() {
   } catch (x) { busy(""); home(); fail(x, "err1"); }
   $("go").textContent = "Read statement"; $("go").disabled = !queue.length;
 }
+/* What a row will be filed under, counting names being taught on this very screen */
+const taught = () => cur.list.filter(x => x.use && x.cat && x.learn?.length >= 3).map(x => [x.learn, x.cat]);
+const guessNow = x => { let c = guess(tracker, x.desc); const d = x.desc.toLowerCase(); for (const [k, v] of taught()) if (d.includes(k)) c = v; return c; };
+const sayAll = () => { cur.list.forEach(x => x.say()); cur.list.forEach(x => x.say()); totals(); };
 function review() {
   $("acccard").hidden = !!cur.merge; if (!cur.merge) compare(tracker, cur.list, clean($("acc").value));
   const box = $("rows"); box.replaceChildren();
@@ -860,12 +890,14 @@ function review() {
     const cb = Object.assign(document.createElement("input"), { type: "checkbox", checked: x.use }); cb.setAttribute("aria-label", "Add " + x.desc);
     const mid = document.createElement("div"); const a = document.createElement("div"); a.className = "d"; a.textContent = x.desc || "(no description)";
     const b = document.createElement("div"); b.className = "m"; b.textContent = showDate(x.date) + (x.state === "dup" ? " · already in the tracker" : x.state === "maybe" ? " · " + (x.hint || x.note) : "") + (cur.merge && x.who ? " · " + x.who : "");
-    const s = document.createElement("select"); s.setAttribute("aria-label", "Category"); const g = guess(tracker, x.desc); opts(s, tracker.cats, x.cat, g || "Choose a category"); if (!g && !x.cat) s.className = "need";
-    s.onchange = () => { x.cat = s.value; s.className = !g && !x.cat ? "need" : ""; totals(); };
-    mid.append(a, b, s);
+    const s = document.createElement("select"); s.setAttribute("aria-label", "Category"); opts(s, tracker.cats, x.cat, "");
+    const mem = document.createElement("label"), on = Object.assign(document.createElement("input"), { type: "checkbox", checked: true }), word = Object.assign(document.createElement("input"), { type: "text", value: vendor(x.desc) }); mem.className = "mem"; word.setAttribute("aria-label", "Name to remember"); mem.append(on, "Remember", word);
+    const say = () => { const g = guessNow(x); s.options[0].text = g || "Choose a category"; s.className = !g && !x.cat ? "need" : ""; mem.hidden = !!cur.merge || !x.cat || x.cat === guess(tracker, x.desc); x.learn = !mem.hidden && on.checked && x.desc.toLowerCase().includes(clean(word.value).toLowerCase()) ? clean(word.value).toLowerCase() : ""; mem.classList.toggle("bad", on.checked && !mem.hidden && x.learn.length < 3); };
+    x.say = say; s.onchange = () => { x.cat = s.value; sayAll(); }; on.onchange = word.oninput = sayAll; say();
+    mid.append(a, b, s, mem);
     const amt = document.createElement("button"); amt.type = "button"; amt.className = "amt"; const paint = () => { amt.textContent = (x.inn ? "+ " : "− ") + money(x.inn || x.out); amt.classList.toggle("in", !!x.inn); amt.setAttribute("aria-label", (x.inn ? "Money in " : "Money out ") + money(x.inn || x.out) + ", tap to switch"); }; paint();
     amt.onclick = () => { [x.out, x.inn] = [x.inn, x.out]; paint(); totals(); };
-    cb.onchange = () => { x.use = cb.checked; el.classList.toggle("off", !x.use); totals(); }; el.classList.toggle("off", !x.use);
+    cb.onchange = () => { x.use = cb.checked; el.classList.toggle("off", !x.use); sayAll(); }; el.classList.toggle("off", !x.use);
     el.append(cb, mid, amt); box.append(el);
   });
   const b = cur.balance, bl = $("bal"); bl.className = "note " + b.state;
@@ -878,7 +910,7 @@ function review() {
 function totals() {
   const all = cur.list, use = all.filter(x => x.use), sum = (l, k) => l.reduce((a, x) => a + x[k], 0);
   $("tot").textContent = `${cur.merge ? "Total" : "Statement total"}: ${money(r2(sum(all, "out")))} out, ${money(r2(sum(all, "inn")))} in, ${all.length} lines.`;
-  const need = use.filter(x => !x.cat && !guess(tracker, x.desc)).length, dup = all.filter(x => x.state === "dup").length;
+  const need = use.filter(x => !x.cat && !guessNow(x)).length, dup = all.filter(x => x.state === "dup").length;
   $("sum").textContent = `${use.length} to add` + (dup ? `, ${dup} already there` : "") + (need ? `, ${need} without a category` : "");
   $("add").textContent = use.length ? `Add ${use.length} to tracker` : "Nothing new, continue";
 }
@@ -886,7 +918,7 @@ $("acc").onchange = review;
 $("add").onclick = async () => {
   const acc = clean($("acc").value); if (!acc && !cur.merge) { fail(new Friendly("Type which bank or card this statement is from, such as HDFC savings. Use the same name every time."), "err2"); $("acc").focus(); $("acc").scrollIntoView({ block: "center" }); return; }
   $("add").disabled = true;
-  try { await commit(cur.list, acc, $("who").value, $("mode").value); } catch (x) { fail(x, "err2"); return $("err2").scrollIntoView({ block: "center" }); } finally { $("add").disabled = false; }
+  try { await commit(cur.list, acc, $("who").value, $("mode").value, cur.merge ? cur.rules : taught()); } catch (x) { fail(x, "err2"); return $("err2").scrollIntoView({ block: "center" }); } finally { $("add").disabled = false; }
   next();
 };
 $("back").onclick = home;
@@ -896,15 +928,17 @@ const finish = home;
 $("goadd").onclick = () => {
   const n = new Date(); $("xdate").value = `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`;
   opts($("xcat"), tracker.cats, "", "Choose from the description"); opts($("xwho"), tracker.people, whoami()); opts($("xmode"), tracker.modes, tracker.modes.includes("Cash") ? "Cash" : tracker.modes[0]);
-  $("xdesc").value = $("xamt").value = ""; $("err3").hidden = $("xok").hidden = true; show("add1");
+  $("xdesc").value = $("xamt").value = ""; $("err3").hidden = $("xok").hidden = true; addSay(); show("add1");
 };
+const addSay = () => { const d = $("xdesc").value, g = guess(tracker, d); $("xcat").options[0].text = g || (clean(d) ? "Choose a category" : "Choose from the description"); $("xmem").hidden = !$("xcat").value || $("xcat").value === g || vendor(d).length < 3; $("xname").textContent = vendor(d); };
+$("xdesc").oninput = $("xcat").onchange = addSay;
 $("addform").onsubmit = async e => {
   e.preventDefault(); $("err3").hidden = $("xok").hidden = true;
   const date = parseDate($("xdate").value), amt = parseNum($("xamt").value), desc = clean($("xdesc").value);
   if (!date || !desc || !amt || !amt.n) return fail(new Friendly("Please fill in the date, what it was and the amount."), "err3");
   const btn = e.target.querySelector(".big"); btn.disabled = true;
-  try { await commit([{ use: true, date, desc, out: r2(amt.n), inn: 0, cat: $("xcat").value, note: "" }], "", $("xwho").value, $("xmode").value); said = ""; } catch (x) { return fail(x, "err3"); } finally { btn.disabled = false; }
-  $("xok").textContent = `Added ${desc}, ${money(r2(amt.n))}. ${store ? "It is saved. You can add another." : "You can add another, or go back and save."}`; $("xok").hidden = false; $("xdesc").value = $("xamt").value = ""; $("xcat").value = ""; $("xdesc").focus();
+  try { await commit([{ use: true, date, desc, out: r2(amt.n), inn: 0, cat: $("xcat").value, note: "" }], "", $("xwho").value, $("xmode").value, !$("xmem").hidden && $("xon").checked ? [[vendor(desc), $("xcat").value]] : []); said = ""; } catch (x) { return fail(x, "err3"); } finally { btn.disabled = false; }
+  $("xok").textContent = `Added ${desc}, ${money(r2(amt.n))}. ${store ? "It is saved. You can add another." : "You can add another, or go back and save."}`; $("xok").hidden = false; $("xdesc").value = $("xamt").value = ""; $("xcat").value = ""; addSay(); $("xdesc").focus();
 };
 
 /* charts */
@@ -941,5 +975,9 @@ $("save").onclick = async () => {
 };
 
 if (A) loadApp().then(shared); else if (store) webStore.restore().then(loadApp); else home();
-if ("serviceWorker" in navigator && isSecureContext && /^http/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(() => {});
+if ("serviceWorker" in navigator && isSecureContext && /^http/.test(location.protocol)) {
+  const had = !!navigator.serviceWorker.controller; navigator.serviceWorker.register("sw.js").catch(() => {});
+  navigator.serviceWorker.addEventListener("controllerchange", () => { $("fresh").hidden = !had; });
+}
+$("reload").onclick = () => location.reload();
 </script></body></html>
